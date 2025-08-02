@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Tarefas</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 50px auto;
+      text-align: center;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 70%;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 30px;
+    }
+
+    li {
+      padding: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      border-bottom: 1px solid #ccc;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Lista de Tarefas</h1>
+
+  <form id="form-tarefa">
+    <input type="text" id="tarefa" placeholder="Digite uma tarefa" required />
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <ul id="lista-tarefas"></ul>
+
+  <script>
+    $(document).ready(function () {
+      $('#form-tarefa').submit(function (event) {
+        event.preventDefault(); // Impede o reload da página
+
+        const tarefaTexto = $('#tarefa').val().trim();
+
+        if (tarefaTexto !== '') {
+          $('#lista-tarefas').append(`<li>${tarefaTexto}</li>`);
+          $('#tarefa').val(''); // Limpa o campo
+        }
+      });
+
+      // Adiciona ou remove o efeito de linha quando o item é clicado
+      $('#lista-tarefas').on('click', 'li', function () {
+        $(this).toggleClass('completed');
+      });
+    });
+  </script>
+
+</body>
+</html>
